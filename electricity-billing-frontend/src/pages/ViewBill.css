@@ -1,0 +1,312 @@
+/* ===== Page Layout ===== */
+.viewbill-container {
+  background: #f4f6fb;
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.viewbill-card {
+  background: #fff;
+  max-width: 900px;
+  margin: auto;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Header ===== */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #273c75;
+}
+
+.back-btn {
+  background-color: #f5f6fa;
+  color: #2f3640;
+  border: 1px solid #ccc;
+  padding: 10px 45px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.back-btn:hover {
+  background: #ccc;
+}
+
+/* ===== Search Section ===== */
+.search-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.search-section input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #f9fafc;
+  transition: border-color 0.3s ease;
+}
+
+.search-section input:focus {
+  outline: none;
+  border-color: #273c75;
+}
+
+.search-btn {
+  background: #273c75;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  background: #1d4ed8;
+  transform: scale(1.03);
+}
+
+/* ===== Bill Details ===== */
+.bill-details {
+  border: 2px solid #1e40af;
+  border-radius: 12px;
+  padding: 25px 30px;
+  background: #f9fafb;
+}
+
+.bill-details h3 {
+  color: #1e3a8a;
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.bill-details h5 {
+  color: #1e3a8a;
+  font-weight: 600;
+  margin-top: 20px;
+ 
+  padding-left: 10px;
+}
+/* Status Badge Styling */
+.status-badge {
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: inline-block;
+}
+
+.status-badge.paid {
+  color: #0f5132;
+  background-color: #d1e7dd;
+  border: 1px solid #badbcc;
+}
+
+.status-badge.unpaid {
+  color: #842029;
+  background-color: #f8d7da;
+  border: 1px solid #f5c2c7;
+}
+
+.bill-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 25px;
+  margin-top: 10px;
+}
+
+.bill-info strong {
+  color: #111827;
+}
+
+/* ===== Buttons ===== */
+.button-group {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.print-btn {
+  background: #059669;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.print-btn:hover {
+  background: #047857;
+  transform: scale(1.03);
+}
+
+/* ===== Error Message ===== */
+.error-message {
+  color: #dc2626;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* =============================
+   ⚡ FINAL PROFESSIONAL BILL PRINT — CLEAN FORMAT
+   ============================= */
+@media print {
+  /* Reset everything */
+  * {
+    background: none !important;
+    box-shadow: none !important;
+    color: #000 !important;
+  }
+
+  body {
+    font-family: "Poppins", sans-serif !important;
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+  }
+
+  /* Hide non-bill elements */
+  input,
+  button,
+  .view-h2,
+  .text-red-600,
+  .error,
+  .page-title,
+  .p-6,
+  .max-w-3xl,
+  .bg-white,
+  .shadow-lg,
+  .rounded-xl,
+  .button-group,
+  .print-btn,
+  svg,
+  img,
+  i {
+    display: none !important;
+  }
+
+  /* Full-page border box */
+  html,
+  body {
+    height: 100%;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 10mm;
+    left: 10mm;
+    right: 10mm;
+    bottom: 10mm;
+    border: 2px solid #000;
+    pointer-events: none;
+  }
+
+  /* Bill content area */
+  #bill-details {
+    display: block !important;
+    border: none !important;
+    background: white !important;
+    color: black !important;
+    margin: 0 auto !important;
+    padding: 25mm 20mm !important;
+    width: 100%;
+    font-size: 15px !important;
+    box-sizing: border-box;
+  }
+
+  /* Bill Header Title */
+  #bill-details::before {
+   
+    display: block;
+    text-align: center;
+    font-weight: 700;
+    font-size: 20px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    border-bottom: 2px solid black;
+    padding-bottom: 6px;
+  }
+
+  /* Section Titles */
+  #bill-details h3,
+  #bill-details h4 {
+    color: #000;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #000;
+    padding-bottom: 4px;
+  }
+
+  /* Information grid */
+  .bill-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 8px;
+    column-gap: 20px;
+  }
+
+  /* Lines and spacing */
+  hr {
+    border: none;
+    border-top: 1px solid black;
+    margin: 15px 0;
+  }
+
+  /* Signature line */
+  #bill-details::after {
+   
+    display: block;
+    margin-top: 40px;
+    text-align: right;
+    font-size: 14px;
+  }
+
+  /* Footer contact info */
+  footer.print-footer {
+    display: block !important;
+    text-align: center;
+    font-size: 13px;
+    color: #000;
+    position: fixed;
+    bottom: 15mm;
+    left: 0;
+    width: 100%;
+    padding-top: 5mm;
+    border-top: 1px solid black;
+  }
+
+  /* Remove all emojis/icons */
+  #bill-details h4::before,
+  #bill-details h3::before,
+  #bill-details h4::after,
+  #bill-details h3::after {
+    content: none !important;
+  }
+
+  /* A4 page setup */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}

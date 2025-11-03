@@ -1,0 +1,239 @@
+/* Overall layout */
+.admin-dashboard {
+  display: flex;
+  height: 100vh;
+  background-color: #f8f9fc;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #273c75, #192a56);
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-content: center;
+}
+.sidebar > * {
+  text-align: center;
+  align-self: center;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  
+}
+
+.nav-btn {
+  display: block;
+  background: none;
+  border: none;
+  color: #dcdde1;
+  text-align: left;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background-color: #40739e;
+  color: #fff;
+}
+
+.logout-btn {
+  background-color: #e84118;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+  
+}
+
+.logout-btn:hover {
+  background-color: #c23616;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  padding: 30px 40px;
+  overflow-y: auto;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2f3640;
+  margin-bottom: 20px;
+}
+
+/* Flex container for form + table */
+.dashboard-container {
+  /* display: flex; */
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+  
+
+}
+
+/* Form Card */
+.dashboard-card,
+.details-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+  margin-top: 30px;
+}
+
+/* Left card (Form) */
+.dashboard-card {
+  flex: 1.2;
+}
+
+.customer-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns layout looks cleaner */
+  gap: 20px;  
+ 
+
+}
+
+.customer-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: all 0.2s ease-in-out;
+  background-color: #f9fafc;
+  
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  grid-column: 1 / -1; /* span entire row in grid */
+  
+  justify-content: right; /* center buttons horizontally */
+
+ 
+}
+.form-buttons-bill {
+  grid-column: 1 / -1; /* span entire row in grid */
+  display: flex;
+  justify-content: right; /* center buttons horizontally */
+  gap: 15px;
+  margin-top: 20px;
+}
+.customer-form-bill {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns layout looks cleaner */
+  gap: 20px;
+}
+
+.customer-form-bill input,
+.customer-form-bill select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  background-color: #f9fafc;
+}
+
+.create-btn {
+  background-color: #273c75;
+  color: white;
+  border: none;
+  padding: 7px 55px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.clear-btn {
+  background-color: #f5f6fa;
+  color: #2f3640;
+  border: 1px solid #ccc;
+  padding: 10px 45px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.create-btn:hover {
+  background-color: #40739e;
+}
+
+/* Right card (Table) */
+.details-card {
+  flex: 1.8;
+}
+
+.customer-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.customer-table th,
+.customer-table td {
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  padding: 10px;
+}
+
+.customer-table th {
+  background-color: #f1f2f6;
+  color: #2f3640;
+  font-weight: 600;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-btn {
+  background-color: #44bd32;
+  color: white;
+  margin-right: 6px;
+}
+
+.delete-btn {
+  background-color: #e84118;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #4cd137;
+}
+
+.delete-btn:hover {
+  background-color: #c23616;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+}
